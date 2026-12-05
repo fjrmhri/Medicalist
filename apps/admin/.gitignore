@@ -35,5 +35,3 @@ coverage/
 *.tmp
 *.temp
 
-# Other files to ignore
-package-lock.json
