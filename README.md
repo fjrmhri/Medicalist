@@ -29,20 +29,45 @@ npm run start      # buka lewat Expo Go, emulator, atau tekan w untuk web
 
 ## Firebase
 
-Kedua aplikasi saat ini membaca konfigurasi Firebase yang tertulis langsung di kode:
+Kedua aplikasi memakai satu proyek Firebase (Authentication, Realtime Database, dan Firestore). Konfigurasi dibaca dari variabel lingkungan:
 
-- Mobile: `apps/mobile/src/screens/firebaseConfig.js`
-- Admin: `apps/admin/lib/firebase.js`
+| Aplikasi | Berkas | Awalan variabel |
+| --- | --- | --- |
+| Admin | `apps/admin/.env.local` (salin dari `.env.example`) | `NEXT_PUBLIC_FIREBASE_*` |
+| Mobile | `apps/mobile/.env` (salin dari `.env.example`) | `EXPO_PUBLIC_FIREBASE_*` |
 
-Untuk memakai proyek Firebase sendiri, ganti nilai pada kedua berkas itu. Layanan yang dipakai: Authentication, Firestore, dan Realtime Database.
+Aplikasi berhenti dengan pesan jelas jika ada nilai yang kosong. Nilai konfigurasi web Firebase bukan rahasia (keamanan data bergantung pada aturan di bawah), tetapi tetap dipisahkan agar template mudah dipakai ulang.
+
+### Menyiapkan proyek Firebase
+
+1. Aktifkan **Authentication** (Email/Password), **Realtime Database**, dan **Firestore**.
+2. Pasang aturan keamanan dari folder [`firebase`](firebase) lewat Firebase CLI: `firebase deploy --only database,firestore` (jalankan dari akar repositori setelah `firebase use <id-proyek>`).
+3. Buat akun admin di Authentication, lalu beri klaim admin:
+
+   ```bash
+   cd apps/admin
+   node scripts/set-admin-claim.mjs /jalur/aman/service-account.json admin@contoh.id
+   ```
+
+   Berkas service account diunduh dari Firebase Console (Project settings, Service accounts). Simpan di luar repositori. Pengguna perlu keluar lalu masuk lagi agar klaim berlaku.
+4. Hapus koleksi lama `admin` di Firestore (berisi username dan password teks biasa dari versi sebelumnya). Aturan baru sudah menolak semua akses ke koleksi itu.
+
+### Aturan keamanan
+
+- Katalog (`obat`, `alat`, `penyakit`, `apotek`): pengguna masuk boleh membaca, hanya admin yang menulis.
+- Chat: pengguna masuk boleh mengirim pesan dengan email akunnya sendiri; tidak boleh menimpa atau menghapus. Hanya admin yang boleh menghapus percakapan.
+- `settings` dan `userActivity`: hanya admin.
+- Firestore `users/{uid}`: hanya pemilik (admin boleh membaca), dengan kolom `name`, `phone`, `email`.
+
+Aturan diuji otomatis dengan emulator Firebase di CI (`firebase/rules.test.mjs`).
 
 ## Status dan keterbatasan yang diketahui
 
-- Login admin masih membandingkan username dan password dengan koleksi Firestore `admin` di sisi klien. Ini tidak aman dan akan diganti dengan Firebase Authentication. Jangan dipakai untuk data nyata sebelum diganti.
-- Konfigurasi Firebase belum dipindahkan ke variabel lingkungan dan belum ada berkas aturan keamanan (Firestore dan Realtime Database) di repositori.
+- Chat masih berupa satu thread per apotek yang dapat dibaca semua pengguna masuk (termasuk email pengirim lain). Perlu perubahan model data (thread per pengguna) sebelum dipakai dengan pelanggan nyata.
+- Daftar favorit di Realtime Database masih global (`/favorit`), bukan per pengguna.
 - Aplikasi mobile masih memakai Expo SDK 52; `npm audit` melaporkan banyak temuan pada rantai dependensinya, dan penyelesaiannya membutuhkan peningkatan SDK.
 - Belum ada berkas lisensi.
 
 ## CI
 
-GitHub Actions membangun dasbor admin (`next build`) dan mengekspor aplikasi mobile ke web (`expo export --platform web`) pada setiap push dan pull request.
+GitHub Actions membangun dasbor admin (`next build`), mengekspor aplikasi mobile ke web (`expo export --platform web`), dan menguji aturan keamanan Firebase dengan emulator pada setiap push dan pull request. Build memakai nilai konfigurasi Firebase placeholder.

@@ -27,7 +27,7 @@ Aplikasi Medicalist membantu pengguna menjelajahi obat, alat kesehatan, penyakit
 
 2. **Konfigurasi Firebase**
    - Buat proyek Firebase lalu aktifkan Authentication, Firestore, dan Realtime Database.
-   - Salin konfigurasi web dan perbarui nilai di `src/screens/firebaseConfig.js`.
+   - Salin `.env.example` menjadi `.env` lalu isi nilai `EXPO_PUBLIC_FIREBASE_*` dari konfigurasi web proyek Anda.
 
 3. **Jalankan pengembangan**
    ```bash
@@ -37,7 +37,7 @@ Aplikasi Medicalist membantu pengguna menjelajahi obat, alat kesehatan, penyakit
 
 ## Konfigurasi Lingkungan
 
-- Sesuaikan kredensial Firebase di `src/screens/firebaseConfig.js`.
+- Isi `EXPO_PUBLIC_FIREBASE_*` di `.env` (dibaca oleh `src/screens/firebaseConfig.js`). Aplikasi berhenti dengan pesan jelas jika ada nilai kosong.
 - Jika diperlukan, atur izin lokasi pada perangkat/emulator agar rekomendasi apotek berfungsi.
 
 ## Struktur Proyek
