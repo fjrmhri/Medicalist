@@ -121,16 +121,6 @@ const Dashboard = () => {
       title="Dasbor MedicaList"
       description="Ringkasan operasional aplikasi kesehatan Anda dalam satu layar."
       actions={layoutActions}
-      actions=
-        status.type !== "idle" && status.message ? (
-          <span
-            className={`${styles.statusMessage} ${
-              status.type === "error" ? styles.statusMessageError : ""
-            }`}
-          >
-            {status.message}
-          </span>
-        ) : null
     >
       <section className={styles.metrics}>
         {metricConfig.map(({ key, label, icon: Icon, accent }) => (
