@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="https://img.shields.io/github/stars/fjrmhri/Pomo-Pixel?style=for-the-badge&logo=github&color=8b5cf6" alt="Stars"/>
-  <img src="https://img.shields.io/github/license/fjrmhri/Pomo-Pixel?style=for-the-badge&color=10b981" alt="License"/>
   <img src="https://img.shields.io/badge/Next.js-15.1.0-black?style=for-the-badge&logo=next.js" alt="Next.js"/>
   <img src="https://img.shields.io/badge/Firebase-11.1.0-FFCA28?style=for-the-badge&logo=firebase" alt="Firebase"/>
   <img src="https://img.shields.io/badge/Bootstrap-5.3.3-7952B3?style=for-the-badge&logo=bootstrap" alt="Bootstrap"/>
 </p>
 
 # MedicaList Admin Dashboard
+
+Bagian dari monorepo Medicalist; lihat [README akar](../../README.md) untuk gambaran keseluruhan.
 
 Dashboard admin berbasis Next.js untuk mengelola data kesehatan (penyakit, obat, alat, apotek) serta percakapan pasien secara real-time. Proyek ini menggunakan Firebase sebagai backend sehingga pembaruan data langsung tercermin di antarmuka.
 
@@ -18,7 +18,7 @@ Dashboard admin berbasis Next.js untuk mengelola data kesehatan (penyakit, obat,
 - **Pengaturan sistem**: Perbarui identitas organisasi, kontak, dan preferensi tampilan dengan sinkronisasi langsung.
 
 ## Prasyarat
-- Node.js 18+ dan npm
+- Node.js 20 atau 22 dan npm
 - Akun Firebase dengan Realtime Database serta Firestore aktif
 
 ## Cara Instalasi & Menjalankan
@@ -53,4 +53,4 @@ styles/         // CSS Modules per fitur
 ```
 
 ## Lisensi
-Proyek dirilis di bawah lisensi MIT. Silakan gunakan, modifikasi, dan distribusikan sesuai kebutuhan organisasi Anda.
+Repositori ini belum menyertakan berkas lisensi. Tentukan lisensi sebelum distribusi lebih lanjut.

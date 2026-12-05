@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="https://img.shields.io/github/stars/fjrmhri/Medicalist?style=for-the-badge&logo=github&color=8b5cf6" alt="Stars"/>
-  <img src="https://img.shields.io/github/license/fjrmhri/Medicalist?style=for-the-badge&color=10b981" alt="License"/>
   <img src="https://img.shields.io/badge/React%20Native-0.76.6-61dafb?style=for-the-badge&logo=react" alt="React Native"/>
   <img src="https://img.shields.io/badge/Expo-52.0.26-000020?style=for-the-badge&logo=expo" alt="Expo"/>
   <img src="https://img.shields.io/badge/Firebase-11.0.2-FFCA28?style=for-the-badge&logo=firebase" alt="Firebase"/>
 </p>
 
-# Medicalist
+# Medicalist Mobile
+
+Bagian dari monorepo Medicalist; lihat [README akar](../../README.md) untuk gambaran keseluruhan.
 
 Aplikasi Medicalist membantu pengguna menjelajahi obat, alat kesehatan, penyakit, serta menemukan apotek terdekat. Dibangun dengan React Native (Expo) dan Firebase, aplikasi ini menjaga antarmuka tetap bersih sambil menyediakan data real-time.
 
