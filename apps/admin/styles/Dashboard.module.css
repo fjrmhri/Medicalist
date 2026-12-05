@@ -1,0 +1,154 @@
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.metricCard {
+  background: #fff;
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  box-shadow: 0 18px 60px rgba(15, 23, 42, 0.08);
+}
+
+.metricCard p {
+  margin: 0;
+  color: #64748b;
+}
+
+.metricCard h3 {
+  margin: 4px 0 0;
+  font-size: 2rem;
+}
+
+.iconBubble {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 1.4rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.activityCard,
+.summaryCard,
+.highlightCard {
+  background: #fff;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 18px 60px rgba(15, 23, 42, 0.08);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.activityList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.activityList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 12px;
+}
+
+.activityList strong {
+  display: block;
+}
+
+.timestamp {
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.summaryCard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.insightGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.insightItem {
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 12px 16px;
+}
+
+.insightItem small {
+  display: block;
+  color: #94a3b8;
+}
+
+.insightItem strong {
+  font-size: 1.5rem;
+}
+
+.quickActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.quickActions a {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #e0e7ff;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.highlightCard p {
+  color: #475569;
+  margin-bottom: 0;
+}
+
+.emptyCopy {
+  color: #94a3b8;
+  margin: 0;
+}
+
+.statusMessage {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-weight: 600;
+}
+
+.statusMessageError {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+@media (max-width: 1024px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}
