@@ -54,4 +54,4 @@ styles/         // CSS Modules per fitur
 ```
 
 ## Lisensi
-Repositori ini belum menyertakan berkas lisensi. Tentukan lisensi sebelum distribusi lebih lanjut.
+Dirilis di bawah lisensi MIT; lihat [LICENSE](../../LICENSE).

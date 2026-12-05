@@ -52,7 +52,7 @@ src/
 
 ## Lisensi
 
-Repositori ini belum menyertakan berkas lisensi khusus. Tambahkan lisensi sesuai kebutuhan sebelum distribusi lebih lanjut.
+Dirilis di bawah lisensi MIT; lihat [LICENSE](../../LICENSE).
 
 ## Bantuan & Kontribusi
 

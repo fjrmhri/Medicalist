@@ -66,8 +66,11 @@ Aturan diuji otomatis dengan emulator Firebase di CI (`firebase/rules.test.mjs`)
 - Chat masih berupa satu thread per apotek yang dapat dibaca semua pengguna masuk (termasuk email pengirim lain). Perlu perubahan model data (thread per pengguna) sebelum dipakai dengan pelanggan nyata.
 - Daftar favorit di Realtime Database masih global (`/favorit`), bukan per pengguna.
 - Aplikasi mobile masih memakai Expo SDK 52; `npm audit` melaporkan banyak temuan pada rantai dependensinya, dan penyelesaiannya membutuhkan peningkatan SDK.
-- Belum ada berkas lisensi.
 
 ## CI
 
 GitHub Actions membangun dasbor admin (`next build`), mengekspor aplikasi mobile ke web (`expo export --platform web`), dan menguji aturan keamanan Firebase dengan emulator pada setiap push dan pull request. Build memakai nilai konfigurasi Firebase placeholder.
+
+## Lisensi
+
+[MIT](LICENSE).
