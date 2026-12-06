@@ -1,13 +1,13 @@
 import React, { useState } from "react";
 import { useRouter } from "next/router";
-import { collection, getDocs, query, where } from "firebase/firestore";
+import { signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { FiLock, FiMail } from "react-icons/fi";
 
-import { firestoreDb } from "../lib/firebase";
+import { auth } from "../lib/firebase";
 import styles from "../styles/Login.module.css";
 
 const Login = () => {
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -18,21 +18,23 @@ const Login = () => {
     setIsLoading(true);
     setError("");
     try {
-      // Validasi kredensial dengan mencocokkan data Firestore
-      const q = query(
-        collection(firestoreDb, "admin"),
-        where("username", "==", username),
-        where("password", "==", password)
-      );
-      const snapshot = await getDocs(q);
-      if (!snapshot.empty) {
-        router.push("/Dashboard");
-      } else {
-        setError("Username atau password tidak valid");
+      const credential = await signInWithEmailAndPassword(auth, email, password);
+      const token = await credential.user.getIdTokenResult(true);
+      if (token.claims.admin !== true) {
+        await signOut(auth);
+        setError("Akun ini tidak memiliki akses admin");
+        return;
       }
+      router.push("/Dashboard");
     } catch (err) {
       console.error("Gagal memverifikasi login:", err);
-      setError("Gagal terhubung ke server");
+      if (err.code === "auth/too-many-requests") {
+        setError("Terlalu banyak percobaan, coba lagi beberapa saat");
+      } else if (err.code === "auth/network-request-failed") {
+        setError("Gagal terhubung ke server");
+      } else {
+        setError("Email atau password tidak valid");
+      }
     } finally {
       setIsLoading(false);
     }
@@ -50,14 +52,14 @@ const Login = () => {
         </div>
         <form className={styles.form} onSubmit={handleLogin}>
           <label>
-            <span>Username</span>
+            <span>Email</span>
             <div className={styles.inputGroup}>
               <FiMail />
               <input
-                type="text"
-                value={username}
-                onChange={(event) => setUsername(event.target.value)}
-                placeholder="admin@medicalist"
+                type="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="admin@medicalist.id"
                 required
               />
             </div>

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useRouter } from "next/router";
+import { signOut } from "firebase/auth";
 import {
   FiActivity,
   FiBox,
@@ -12,6 +13,8 @@ import {
   FiMenu,
 } from "react-icons/fi";
 import styles from "../../styles/AdminLayout.module.css";
+import { auth } from "../../lib/firebase";
+import useAdminGuard from "../../lib/useAdminGuard";
 
 // Daftar menu utama yang digunakan seluruh halaman admin
 const navItems = [
@@ -26,14 +29,17 @@ const navItems = [
 
 const AdminLayout = ({ title, description, children, actions }) => {
   const router = useRouter();
+  const guardStatus = useAdminGuard();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const toggleSidebar = () => setIsSidebarOpen((prev) => !prev);
 
-  const handleLogout = () => {
-    // Tidak ada sesi kompleks, cukup arahkan kembali ke halaman login
+  const handleLogout = async () => {
+    await signOut(auth);
     router.push("/Login");
   };
+
+  if (guardStatus !== "ready") return null;
 
   return (
     <div className={styles.shell}>

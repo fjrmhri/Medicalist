@@ -11,7 +11,7 @@ Bagian dari monorepo Medicalist; lihat [README akar](../../README.md) untuk gamb
 Dashboard admin berbasis Next.js untuk mengelola data kesehatan (penyakit, obat, alat, apotek) serta percakapan pasien secara real-time. Proyek ini menggunakan Firebase sebagai backend sehingga pembaruan data langsung tercermin di antarmuka.
 
 ## Fitur Utama
-- **Autentikasi sederhana**: Validasi kredensial admin melalui Firestore sebelum masuk dashboard.
+- **Autentikasi admin**: Firebase Authentication dengan klaim `admin`; halaman dashboard dijaga di sisi klien dan data dilindungi aturan keamanan Firebase.
 - **CRUD terpusat**: Komponen ResourceManager memudahkan tambah/ubah/hapus data penyakit, obat, alat, dan apotek.
 - **Monitoring aktivitas**: Ringkasan metrik dan aktivitas terbaru pengguna pada halaman dashboard.
 - **Chat real-time**: Balas pesan pasien dan kelola percakapan dengan Realtime Database.
@@ -38,8 +38,8 @@ Dashboard admin berbasis Next.js untuk mengelola data kesehatan (penyakit, obat,
    ```
 
 ## Konfigurasi Lingkungan
-- Salin kredensial Firebase ke `lib/firebase.js` sesuai proyek Anda (apiKey, authDomain, projectId, databaseURL, dst.).
-- Jika ingin memakai variabel lingkungan, buat berkas `.env.local` dan referensikan pada `firebaseConfig` sesuai kebutuhan.
+- Salin `.env.example` menjadi `.env.local` lalu isi nilai `NEXT_PUBLIC_FIREBASE_*` dari proyek Firebase Anda.
+- Login memakai Firebase Authentication (email dan password). Akun harus memiliki klaim `admin`; lihat langkah di [README akar](../../README.md#menyiapkan-proyek-firebase).
 
 ## Struktur Direktori Singkat
 ```
@@ -47,10 +47,11 @@ components/
   layout/       // Kerangka layout admin
   resources/    // ResourceManager untuk operasi CRUD
   ui/           // Komponen UI umum (Modal, EmptyState)
-lib/            // Inisialisasi Firebase
+lib/            // Inisialisasi Firebase dan penjaga akses admin
+scripts/        // set-admin-claim.mjs untuk memberi klaim admin
 pages/          // Halaman Next.js (Dashboard, Login, Chat, dll.)
 styles/         // CSS Modules per fitur
 ```
 
 ## Lisensi
-Repositori ini belum menyertakan berkas lisensi. Tentukan lisensi sebelum distribusi lebih lanjut.
+Dirilis di bawah lisensi MIT; lihat [LICENSE](../../LICENSE).
