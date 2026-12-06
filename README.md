@@ -1,60 +1,48 @@
-<p align="center">
-  <img src="https://img.shields.io/github/stars/fjrmhri/Medicalist?style=for-the-badge&logo=github&color=8b5cf6" alt="Stars"/>
-  <img src="https://img.shields.io/github/license/fjrmhri/Medicalist?style=for-the-badge&color=10b981" alt="License"/>
-  <img src="https://img.shields.io/badge/React%20Native-0.76.6-61dafb?style=for-the-badge&logo=react" alt="React Native"/>
-  <img src="https://img.shields.io/badge/Expo-52.0.26-000020?style=for-the-badge&logo=expo" alt="Expo"/>
-  <img src="https://img.shields.io/badge/Firebase-11.0.2-FFCA28?style=for-the-badge&logo=firebase" alt="Firebase"/>
-</p>
-
 # Medicalist
 
-Aplikasi Medicalist membantu pengguna menjelajahi obat, alat kesehatan, penyakit, serta menemukan apotek terdekat. Dibangun dengan React Native (Expo) dan Firebase, aplikasi ini menjaga antarmuka tetap bersih sambil menyediakan data real-time.
+Template aplikasi apotek: aplikasi mobile untuk pasien dan dasbor web untuk admin, keduanya memakai satu proyek Firebase. Berawal dari tugas kuliah, kini dirapikan sebagai dasar aplikasi apotek yang bisa disesuaikan.
 
-## Fitur Utama
+| Aplikasi | Folder | Teknologi | Fungsi |
+| --- | --- | --- | --- |
+| Mobile | [`apps/mobile`](apps/mobile) | Expo 52, React Native 0.76, React Navigation | Katalog obat, alat kesehatan, penyakit, apotek terdekat, favorit, chat dengan admin |
+| Admin | [`apps/admin`](apps/admin) | Next.js 15, Bootstrap | Kelola data penyakit, obat, alat, apotek, balas chat pasien, pengaturan sistem |
 
-- **Dashboard modern** dengan kartu hero gradien, sapaan personal, dan pintasan aksi cepat.
-- **Rekomendasi apotek terdekat** berbasis izin lokasi serta perhitungan jarak menggunakan Haversine.
-- **Katalog obat dan alat kesehatan** beserta halaman detail serta daftar favorit sinkron dengan Firebase Realtime Database.
-- **Dukungan tema gelap** berkat integrasi `react-native-rapi-ui`.
-- **Navigasi tab dan stack** menggunakan React Navigation untuk alur masuk/keluar yang jelas.
+Kedua aplikasi berdiri sendiri, masing-masing dengan `package.json` dan `package-lock.json` sendiri. Repositori ini bukan npm workspace karena Metro (Expo) dan Next.js lebih stabil dengan pohon dependensi terpisah.
 
-## Instalasi & Menjalankan Proyek
+## Menjalankan
 
-1. **Pasang dependensi**
-   ```bash
-   npm install
-   ```
+Dasbor admin (Node.js 20 atau 22):
 
-2. **Konfigurasi Firebase**
-   - Buat proyek Firebase lalu aktifkan Authentication, Firestore, dan Realtime Database.
-   - Salin konfigurasi web dan perbarui nilai di `src/screens/firebaseConfig.js`.
-
-3. **Jalankan pengembangan**
-   ```bash
-   npm run start
-   ```
-   Gunakan output Expo untuk membuka aplikasi di Android, iOS, atau web. Pastikan Expo Go tersedia di perangkat/emulator Anda.
-
-## Konfigurasi Lingkungan
-
-- Sesuaikan kredensial Firebase di `src/screens/firebaseConfig.js`.
-- Jika diperlukan, atur izin lokasi pada perangkat/emulator agar rekomendasi apotek berfungsi.
-
-## Struktur Proyek
-
-```
-src/
-├── navigation/      # Navigator stack dan tab
-├── provider/        # Konteks autentikasi
-├── screens/         # Seluruh layar fitur utama dan utilitas
-└── components/      # Komponen pendukung
+```bash
+cd apps/admin
+npm ci
+npm run dev        # http://localhost:3000
 ```
 
-## Lisensi
+Aplikasi mobile:
 
-Repositori ini belum menyertakan berkas lisensi khusus. Tambahkan lisensi sesuai kebutuhan sebelum distribusi lebih lanjut.
+```bash
+cd apps/mobile
+npm ci
+npm run start      # buka lewat Expo Go, emulator, atau tekan w untuk web
+```
 
-## Bantuan & Kontribusi
+## Firebase
 
-- Bersihkan cache Metro dengan `expo start -c` jika menemui aset lama atau error tidak jelas.
-- Buka issue atau pull request untuk menyampaikan perbaikan dan ide baru.
+Kedua aplikasi saat ini membaca konfigurasi Firebase yang tertulis langsung di kode:
+
+- Mobile: `apps/mobile/src/screens/firebaseConfig.js`
+- Admin: `apps/admin/lib/firebase.js`
+
+Untuk memakai proyek Firebase sendiri, ganti nilai pada kedua berkas itu. Layanan yang dipakai: Authentication, Firestore, dan Realtime Database.
+
+## Status dan keterbatasan yang diketahui
+
+- Login admin masih membandingkan username dan password dengan koleksi Firestore `admin` di sisi klien. Ini tidak aman dan akan diganti dengan Firebase Authentication. Jangan dipakai untuk data nyata sebelum diganti.
+- Konfigurasi Firebase belum dipindahkan ke variabel lingkungan dan belum ada berkas aturan keamanan (Firestore dan Realtime Database) di repositori.
+- Aplikasi mobile masih memakai Expo SDK 52; `npm audit` melaporkan banyak temuan pada rantai dependensinya, dan penyelesaiannya membutuhkan peningkatan SDK.
+- Belum ada berkas lisensi.
+
+## CI
+
+GitHub Actions membangun dasbor admin (`next build`) dan mengekspor aplikasi mobile ke web (`expo export --platform web`) pada setiap push dan pull request.
